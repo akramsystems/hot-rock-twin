@@ -18,6 +18,23 @@ This repo builds one end-to-end:
 - a **Gymnasium environment** wiring the twin to a heater/chiller, and
 - a **Stable-Baselines3 PPO agent** that learns to run the cure.
 
+## Watch the 2-minute explainer
+
+A narrated walkthrough — what a digital twin is, then this project as the example:
+the real code, the adaptive calibration (39 °C → 0.28 °C error), and the real result
+curves. Rendered with [manim](https://www.manim.community/); narration by a local
+[Kokoro](https://github.com/hexgrad/kokoro) TTS voice.
+
+<video src="https://github.com/akramsystems/hot-rock-twin/releases/download/v0.1.0/digital_twin.mp4" poster="https://github.com/akramsystems/hot-rock-twin/raw/main/video/thumbnail.png" controls muted width="100%"></video>
+
+> ▶ If the player doesn't load,
+> [**click here to watch/download the video**](https://github.com/akramsystems/hot-rock-twin/releases/download/v0.1.0/digital_twin.mp4).
+
+[![Watch the digital twin explainer](video/thumbnail.png)](https://github.com/akramsystems/hot-rock-twin/releases/download/v0.1.0/digital_twin.mp4)
+
+The whole video pipeline lives in [`video/`](video/) — narration script → TTS →
+data export from the real code → manim scenes timed to the narration → ffmpeg mux.
+
 ## Where this sits in the taxonomy
 
 It's a concrete instance of the three "dials" from *Agentic Digital Twins: A Taxonomy

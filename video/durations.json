@@ -1,0 +1,51 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {
+      "id": "intro",
+      "index": 0,
+      "dur": 14.801
+    },
+    {
+      "id": "useful",
+      "index": 1,
+      "dur": 7.562
+    },
+    {
+      "id": "dials",
+      "index": 2,
+      "dur": 10.887
+    },
+    {
+      "id": "example",
+      "index": 3,
+      "dur": 13.605
+    },
+    {
+      "id": "code",
+      "index": 4,
+      "dur": 14.517
+    },
+    {
+      "id": "adaptive",
+      "index": 5,
+      "dur": 14.811
+    },
+    {
+      "id": "agent",
+      "index": 6,
+      "dur": 8.131
+    },
+    {
+      "id": "results",
+      "index": 7,
+      "dur": 17.707
+    },
+    {
+      "id": "close",
+      "index": 8,
+      "dur": 9.829
+    }
+  ],
+  "total": 111.85
+}

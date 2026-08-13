@@ -7,5 +7,9 @@ __pycache__/
 # personal work logs (kept local, not published)
 docs/work-logs/
 
+# manim render intermediates + regenerable narration audio
+video/media/
+video/audio/
+
 # os
 .DS_Store
