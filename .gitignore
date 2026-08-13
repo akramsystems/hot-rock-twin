@@ -1,0 +1,11 @@
+# python env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# personal work logs (kept local, not published)
+docs/work-logs/
+
+# os
+.DS_Store
