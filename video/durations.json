@@ -1,51 +1,51 @@
 {
-  "voice": "am_michael",
+  "voice": "am_onyx",
   "segments": [
     {
       "id": "intro",
       "index": 0,
-      "dur": 14.801
+      "dur": 12.114
     },
     {
       "id": "useful",
       "index": 1,
-      "dur": 7.562
+      "dur": 6.27
     },
     {
       "id": "dials",
       "index": 2,
-      "dur": 10.887
+      "dur": 9.132
     },
     {
       "id": "example",
       "index": 3,
-      "dur": 13.605
+      "dur": 11.147
     },
     {
       "id": "code",
       "index": 4,
-      "dur": 14.517
+      "dur": 11.802
     },
     {
       "id": "adaptive",
       "index": 5,
-      "dur": 14.811
+      "dur": 11.926
     },
     {
       "id": "agent",
       "index": 6,
-      "dur": 8.131
+      "dur": 6.908
     },
     {
       "id": "results",
       "index": 7,
-      "dur": 17.707
+      "dur": 14.917
     },
     {
       "id": "close",
       "index": 8,
-      "dur": 9.829
+      "dur": 8.334
     }
   ],
-  "total": 111.85
+  "total": 92.55
 }

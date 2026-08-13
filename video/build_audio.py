@@ -19,13 +19,27 @@ from narration import SEGMENTS
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO_DIR = os.path.join(HERE, "audio")
 KOKORO_URL = "http://127.0.0.1:8880/v1/audio/speech"
-VOICE = "am_michael"          # American male
+VOICE = "am_onyx"             # deep, smooth documentary-style male
+MODEL = "tts-1-hd"            # kokoro HD path
+SPEED = 0.98                  # a touch slower = more authoritative
 PAD_S = 0.45                  # trailing silence per clip
+
+# light mastering so it sounds produced, not raw TTS:
+#   rumble filter -> gentle compression -> presence lift -> loudness normalize -> pad
+MASTER_AF = (
+    "highpass=f=75,"
+    "acompressor=threshold=-18dB:ratio=3:attack=8:release=120,"
+    "treble=g=2.5:f=7000,"
+    "loudnorm=I=-16:TP=-1.5:LRA=11,"
+    f"apad=pad_dur={PAD_S},"
+    "aformat=sample_rates=44100:channel_layouts=mono"
+)
 
 
 def kokoro_tts(text: str, out_wav: str) -> bool:
     payload = json.dumps(
-        {"model": "kokoro", "input": text, "voice": VOICE, "response_format": "wav"}
+        {"model": MODEL, "input": text, "voice": VOICE, "speed": SPEED,
+         "response_format": "wav"}
     ).encode()
     req = urllib.request.Request(
         KOKORO_URL, data=payload, headers={"Content-Type": "application/json"}
@@ -58,11 +72,11 @@ def apple_say(text: str, out_wav: str) -> bool:
 
 
 def normalize(raw_wav: str, final_wav: str):
-    """Resample to 44.1k mono and add a short trailing pad."""
+    """Master the clip: clean up, even out loudness, add a short trailing pad."""
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error", "-i", raw_wav,
-            "-af", f"apad=pad_dur={PAD_S},aformat=sample_rates=44100:channel_layouts=mono",
+            "-af", MASTER_AF,
             "-ar", "44100", "-ac", "1", final_wav,
         ],
         check=True,
